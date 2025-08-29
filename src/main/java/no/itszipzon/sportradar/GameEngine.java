@@ -33,8 +33,9 @@ public class GameEngine {
    * @return The result of the guess.
    */
   public GuessResult processGuess(String guess) {
-    if (!validGuessMessage(guess).isValid()) {
-      return GuessResult.invalid(validGuessMessage(guess).getMessage());
+    GuessValidator validator = validGuessMessage(guess);
+    if (!validator.isValid()) {
+      return GuessResult.invalid(validator.getMessage());
     }
 
     attempts++;

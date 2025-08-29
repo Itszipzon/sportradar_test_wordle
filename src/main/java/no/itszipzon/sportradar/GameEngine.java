@@ -33,9 +33,8 @@ public class GameEngine {
    * @return The result of the guess.
    */
   public GuessResult processGuess(String guess) {
-    String validString = validGuessMessage(guess);
-    if (!validString.isEmpty()) {
-      return GuessResult.invalid(validString);
+    if (!validGuessMessage(guess).isValid()) {
+      return GuessResult.invalid(validGuessMessage(guess).getMessage());
     }
 
     attempts++;
@@ -50,15 +49,18 @@ public class GameEngine {
    * Validates the user's guess.
    *
    * @param guess The user's guess.
-   * @return An error message if the guess is invalid, or an empty string if valid.
+   * @return An error message if the guess is invalid, or an empty string if
+   *         valid.
    */
-  private String validGuessMessage(String guess) {
+  private GuessValidator validGuessMessage(String guess) {
     if (guess == null || (guess.length() != 5 && !guess.matches("[A-Z]{5}"))) {
-      return "Word must be exactly 5 letters.";
+      return new GuessValidator("Word must be exactly 5 letters.", false);
     } else if (strictMode && !validWords.contains(guess)) {
-      return "Word does not exist in the list. Turn off strict mode to allow any 5-letter word.";
+      return new GuessValidator(
+          "Word does not exist in the list. Turn off strict mode to allow any 5-letter word.",
+          false);
     } else {
-      return "";
+      return new GuessValidator("", true);
     }
   }
 
